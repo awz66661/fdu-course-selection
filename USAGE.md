@@ -36,6 +36,7 @@
     ["公共选修课", "2025202601GEEC10314.04"],
     ["专业选修课", "2025202601CS50034.01"]
   ],
+  "if_start_now": false,            // 是否立即开始抢课，true为立即开始，false为等待start_time时间
   "start_time": "12:57:30",         // 抢课开始时间
   "end_time": "13:10:30",           // 抢课结束时间
   "target": "yjsxk.fudan.sh.cn"     // 目标域名

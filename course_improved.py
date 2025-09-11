@@ -220,7 +220,8 @@ def killer(deadline: datetime.datetime) -> None:
 
 
 def main(ck: str, classification_and_course_ids: List[List[str]], start_time: datetime.datetime, 
-         end_time: datetime.datetime, target: str, course_classification_dict: Dict[str, int]) -> None:
+         end_time: datetime.datetime, target: str, course_classification_dict: Dict[str, int],
+         if_start_now: bool = False) -> None:
     """
     主函数
     
@@ -231,8 +232,12 @@ def main(ck: str, classification_and_course_ids: List[List[str]], start_time: da
         end_time: 结束时间
         target: 目标域名
         course_classification_dict: 课程分类字典
+        if_start_now: 是否立即开始抢课
     """
-    wait_until(start_time)
+    if if_start_now:
+        print("立即开始抢课，当前时间：{}".format(datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")))
+    else:
+        wait_until(start_time)
     print("开始抢课，当前时间：{}".format(datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")))
 
     while True:
@@ -276,6 +281,13 @@ if __name__ == "__main__":
     try:
         start_time_parts = config["start_time"].split(":")
         end_time_parts = config["end_time"].split(":")
+
+        if_start_now = config.get("if_start_now", False)
+        
+        # 确保if_start_now是一个布尔值
+        if not isinstance(if_start_now, bool):
+            logging.error("if_start_now必须是布尔值(true或false)")
+            exit(1)
         
         start_time = datetime.datetime.now().replace(
             hour=int(start_time_parts[0]), 
@@ -312,7 +324,7 @@ if __name__ == "__main__":
     
     # 运行主程序
     try:
-        main(ck, classification_and_course_ids, start_time, end_time, target, course_classification_dict)
+        main(ck, classification_and_course_ids, start_time, end_time, target, course_classification_dict, if_start_now)
     except KeyboardInterrupt:
         print("\n程序被用户中断")
     except Exception as e:
